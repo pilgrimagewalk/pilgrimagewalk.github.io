@@ -183,7 +183,7 @@ def collect_geometries(node: ET.Element):
                 pts = parse_coords(sub.text)
                 if len(pts) >= 2:
                     yield ("LineString", pts)
-    elif tag == "MultiGeometry":
+    elif tag in ("MultiGeometry", "Placemark"):
         for sub in node:
             yield from collect_geometries(sub)
 

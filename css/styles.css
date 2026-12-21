@@ -1716,7 +1716,9 @@ filter:
   border-radius: 0;
 }
 
-/* Apply your warm earthy filter only to the base map tiles */
+/*
+ 
+Apply your warm earthy filter only to the base map tiles
 #pilgrimageMap .leaflet-tile-pane {
   filter:
     saturate(0.7)
@@ -1725,7 +1727,7 @@ filter:
     brightness(0.98);
 }
 
-
+*/
 
 /* very hacky: down in the footer I want some spaces after data-i18n="support_title" */
 .footer-title::after { content: "\00a0\00a0\00a0"; }

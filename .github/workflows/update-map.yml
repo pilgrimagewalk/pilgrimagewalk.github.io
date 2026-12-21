@@ -31,11 +31,11 @@ jobs:
       - name: Filter and simplify to GeoJSON
         run: python3 scripts/build_route.py /tmp/pilgrimage.kml assets/data/route.geojson
 
-      - name: Commit updated GeoJSON if changed
+      - name: Commit updated GeoJSON and KML backup if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/route.geojson
+          git add assets/data/route.geojson backups/pilgrimage-latest.kml
           if git diff --cached --quiet; then
             echo "No map changes to commit."
           else

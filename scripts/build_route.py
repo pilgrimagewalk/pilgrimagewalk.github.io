@@ -4,6 +4,7 @@
 import json
 import math
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -14,6 +15,11 @@ EXCLUDE_FOLDERS = {
     "european marian network",
     "kz camp",
 }
+
+# Raw full-resolution KML backup (single file; Git keeps previous versions in history)
+BACKUP_KML_PATH = (
+    Path(__file__).resolve().parent.parent / "backups" / "pilgrimage-latest.kml"
+)
 
 # Simplification tolerance in degrees (~0.0005 deg ≈ 55 m latitude, ~35–40 m in Europe)
 # Increase to 0.001 for an even smaller file; decrease to 0.0002 for finer street bends.
@@ -322,6 +328,13 @@ def main() -> int:
         f"Done: {line_count} lines ({raw_line_pts} -> {kept_line_pts} pts), "
         f"{point_count} pins -> {out_path} ({size_kb:.1f} KB)"
     )
+
+    if in_path.resolve() != BACKUP_KML_PATH.resolve():
+        BACKUP_KML_PATH.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(in_path, BACKUP_KML_PATH)
+        backup_kb = BACKUP_KML_PATH.stat().st_size / 1024
+        print(f"Backed up raw KML -> {BACKUP_KML_PATH} ({backup_kb:.1f} KB)")
+
     return 0
 
 

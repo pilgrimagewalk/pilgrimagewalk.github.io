@@ -1600,48 +1600,74 @@ filter:
   contrast(0.94);
 }
 
-.pilgrimage-intro-image-wrap {
-  width: 100%;
-  flex: 1 1 auto;
-  display: flex;
-}
+/* Pilgrimage introduction layout */
 
-.pilgrimage-intro-image {
-  width: 100%;
-  height: 100% !important;
-  flex: 1 1 auto;
-  min-height: 18rem;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.pilgrimage-intro-copy {
-  width: 100%;
-  max-width: 28rem;
+.pilgrimage-intro {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
 }
 
 .pilgrimage-intro > [class*="col-"] {
-  display: flex;
-  align-items: stretch;
+    display: flex;
+    align-items: center;
+}
+
+.pilgrimage-intro-image-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pilgrimage-intro-image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.pilgrimage-intro-copy {
+    width: 100%;
+    max-width: 28rem;
 }
 
 .pilgrimage-intro-copy .display-4 {
-  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
-  line-height: 1.05;
-  margin-bottom: 0.75rem;
-  color: rgba(69, 55, 40, 0.92);
+    font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+    color: rgba(69, 55, 40, 0.92);
 }
 
 .pilgrimage-intro-copy p {
-  font-size: 1.05rem;
-  line-height: 1.5;
-  margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
 }
 
-.portrait-card {
-  min-height: 100%;
+/* Small mobile screens */
+
+@media (max-width: 575.98px) {
+
+    .pilgrimage-intro-copy .display-4 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+    }
+
+    .pilgrimage-intro-copy p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        margin-bottom: 0.5rem;
+    }
+
+    .pilgrimage-intro-image-wrap img {
+        max-height: 260px;
+    }
 }
+
+
 
 @media (max-width: 767.98px) {
   .site-footer-panel {
@@ -1679,23 +1705,7 @@ filter:
     margin-right: auto;
   }
 
-  .pilgrimage-intro > [class*="col-"] {
-    display: block;
-  }
 
-  .pilgrimage-intro-image {
-    height: auto !important;
-    min-height: 0;
-  }
-
-  .pilgrimage-intro-copy {
-    max-width: none;
-  }
-
-  .portrait-image {
-    height: auto !important;
-    object-position: center top;
-  }
 }
 
 .google-map-filter {
@@ -1721,33 +1731,6 @@ filter:
 }
 
 
-/* Portrait sizing */
-.pilgrimage-intro-image-wrap img {
-    width: 100%;
-    height: auto;
-    max-height: 300px;
-    object-fit: contain;
-}
-
-/* Mobile adjustments */
-@media (max-width: 575.98px) {
-
-    .pilgrimage-intro-copy .display-4 {
-        font-size: 1.5rem;
-        line-height: 1.2;
-        margin-bottom: 0.5rem;
-    }
-
-    .pilgrimage-intro-copy p {
-        font-size: 0.8rem;
-        line-height: 1.4;
-        margin-bottom: 0.5rem;
-    }
-
-    .pilgrimage-intro-image-wrap img {
-        max-height: 260px;
-    }
-}
 
 /* very hacky: down in the footer I want some spaces after data-i18n="support_title" */
 .footer-title::after { content: "\00a0\00a0\00a0"; }

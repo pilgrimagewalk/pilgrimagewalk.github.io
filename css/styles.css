@@ -1602,15 +1602,9 @@ filter:
 
 /* Pilgrimage introduction layout */
 
-.pilgrimage-intro {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-}
 
-.pilgrimage-intro > [class*="col-"] {
-    display: flex;
-    align-items: center;
+.pilgrimage-intro {
+    flex-wrap: nowrap;
 }
 
 .pilgrimage-intro-image-wrap {

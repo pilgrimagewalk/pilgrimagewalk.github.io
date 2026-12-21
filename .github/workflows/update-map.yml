@@ -1,0 +1,44 @@
+name: Update pilgrimage map
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # Nightly at 02:00 UTC
+  workflow_dispatch:       # Manual run button (works in GitHub Android app)
+
+permissions:
+  contents: write
+
+jobs:
+  update-map:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Google My Maps KML
+        run: |
+          curl -fsSL --retry 3 --max-time 60 \
+            -o /tmp/pilgrimage.kml \
+            "https://www.google.com/maps/d/kml?forcekml=1&mid=129433ybTJqXHOs-b_ZfS3I4_tRbnLVk"
+          grep -q "<kml" /tmp/pilgrimage.kml
+
+      - name: Filter and simplify to GeoJSON
+        run: python3 scripts/build_route.py /tmp/pilgrimage.kml assets/data/route.geojson
+
+      - name: Commit updated GeoJSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/route.geojson
+          if git diff --cached --quiet; then
+            echo "No map changes to commit."
+          else
+            git commit -m "Update pilgrimage route map"
+            git push
+          fi

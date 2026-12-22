@@ -1,9 +1,13 @@
 name: Update pilgrimage map
 
+
+
 on:
   schedule:
-    - cron: "0 2 * * *"   # Nightly at 02:00 UTC
-  workflow_dispatch:       # Manual run button (works in GitHub Android app)
+    - cron: "0 21 * * *"
+      timezone: "Europe/Dublin"
+  workflow_dispatch:
+
 
 permissions:
   contents: write
